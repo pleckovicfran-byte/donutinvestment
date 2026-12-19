@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donut SMP Investment</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090b12;
+    color: #fff;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    border-bottom: 1px solid #252735;
+    background: #10121c;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    color: #ff9d35;
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: #bbb;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ff9d35;
+}
+
+.hero {
+    text-align: center;
+    padding: 85px 20px 55px;
+}
+
+.hero .tag {
+    color: #ff9d35;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #ff9d35;
+}
+
+.hero p {
+    color: #a5a8b5;
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: auto;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 45px;
+}
+
+.stat {
+    background: #141722;
+    border: 1px solid #292d3d;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+}
+
+.stat h2 {
+    color: #ff9d35;
+    font-size: 27px;
+    margin-bottom: 9px;
+}
+
+.stat p {
+    color: #999eac;
+    font-size: 13px;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.calculator {
+    background: #141722;
+    border: 1px solid #292d3d;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    color: #c4c6d0;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+input, select {
+    width: 100%;
+    padding: 15px;
+    background: #0c0f18;
+    color: white;
+    border: 1px solid #34394a;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #ff9d35;
+}
+
+.results {
+    background: #0c1019;
+    border: 1px solid #34394a;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: #aeb2c0;
+    font-size: 14px;
+}
+
+.result-row:last-child {
+    margin-bottom: 0;
+}
+
+.result-row strong {
+    color: white;
+}
+
+.result-row.total {
+    border-top: 1px solid #34394a;
+    padding-top: 17px;
+    font-size: 17px;
+}
+
+.result-row.total strong {
+    color: #ff9d35;
+    font-size: 21px;
+}
+
+.notice {
+    font-size: 12px;
+    color: #999eac;
+    line-height: 1.6;
+    margin-top: 18px;
+}
+
+.contact {
+    text-align: center;
+    padding: 40px 20px;
+    background: #141722;
+    border: 1px solid #292d3d;
+    border-radius: 18px;
+    margin-bottom: 50px;
+}
+
+.contact h2 {
+    margin-bottom: 12px;
+}
+
+.contact p {
+    color: #a5a8b5;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.email {
+    display: inline-block;
+    background: #ff9d35;
+    color: #111;
+    padding: 15px 25px;
+    border-radius: 9px;
+    font-weight: 900;
+    text-decoration: none;
+    word-break: break-all;
+}
+
+footer {
+    border-top: 1px solid #252735;
+    text-align: center;
+    padding: 25px;
+    color: #777d8c;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 8px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍩 DONUT SMP INVESTMENT</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#calculator">Calculator</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="tag">DONUT SMP • INVESTMENT</div>
+
+    <h1>Grow Your <span>Investment.</span></h1>
+
+    <p>
+        Explore hypothetical investment scenarios
+        and calculate potential returns over time.
+        Contact us for investment-related inquiries.
+    </p>
+</section>
+
+<div class="container">
+
+    <div class="stats">
+        <div class="stat">
+            <h2>$100,000</h2>
+            <p>Minimum Investment</p>
+        </div>
+
+        <div class="stat">
+            <h2>1.5% – 2%</h2>
+            <p>Illustrative Daily Rate</p>
+        </div>
+
+        <div class="stat">
+            <h2>Flexible</h2>
+            <p>Withdrawal Requests</p>
+        </div>
+    </div>
+
+    <section id="calculator">
+        <h2 class="section-title">Profit Calculator</h2>
+
+        <div class="calculator">
+
+            <div class="field">
+                <label>Investment Amount (USD)</label>
+                <input
+                    type="number"
+                    id="amount"
+                    value="150000"
+                    min="0"
+                    oninput="calculate()"
+                >
+            </div>
+
+            <div class="field">
+                <label>Investment Duration (Days)</label>
+                <input
+                    type="number"
+                    id="days"
+                    value="30"
+                    min="0"
+                    max="3650"
+                    oninput="calculate()"
+                >
+            </div>
+
+            <div class="field">
+                <label>Illustrative Daily Rate</label>
+                <select id="rate" onchange="calculate()">
+                    <option value="0.015">1.5% Daily</option>
+                    <option value="0.0175">1.75% Daily</option>
+                    <option value="0.02">2% Daily</option>
+                </select>
+            </div>
+
+            <div class="results">
+
+                <div class="result-row">
+                    <span>Initial Investment</span>
+                    <strong id="initial">$150,000.00</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Daily Profit (initial amount)</span>
+                    <strong id="daily">$2,250.00</strong>
+                </div>
+
+                <div class="result-row">
+                    <span>Estimated Total Profit</span>
+                    <strong id="profit">$67,500.00</strong>
+                </div>
+
+                <div class="result-row total">
+                    <span>Illustrative Final Balance</span>
+                    <strong id="total">$217,500.00</strong>
+                </div>
+
+            </div>
+
+            <p class="notice">
+                Calculator figures are hypothetical examples using
+                daily simple interest. Actual results may differ.
+            </p>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+
+        <h2>Interested in Investing?</h2>
+
+        <p>
+            For deposit requests, withdrawal requests or general
+            questions, please contact us by email.
+
+            <br><br>
+            Include your request and the amount involved.
+            We will respond as soon as possible.
+        </p>
+
+        <a class="email"
+           href="mailto:donutt@tutamail.com">
+            DONUTT@TUTAMAIL.COM
+        </a>
+
+    </section>
+
+</div>
+
+<footer>
+    DONUT SMP INVESTMENT<br>
+    
+</footer>
+
+<script>
+function calculate() {
+
+    const amount = Math.max(
+        0,
+        Number(document.getElementById("amount").value) || 0
+    );
+
+    const days = Math.min(
+        3650,
+        Math.max(0,
+        Number(document.getElementById("days").value) || 0)
+    );
+
+    const rate = Number(
+        document.getElementById("rate").value
+    );
+
+    const daily = amount * rate;
+    const profit = daily * days;
+    const total = amount + profit;
+
+    const money = value =>
+        value.toLocaleString("en-US", {
+            style: "currency",
+            currency: "USD"
+        });
+
+    document.getElementById("initial").textContent =
+        money(amount);
+
+    document.getElementById("daily").textContent =
+        money(daily);
+
+    document.getElementById("profit").textContent =
+        money(profit);
+
+    document.getElementById("total").textContent =
+        money(total);
+}
+
+calculate();
+</script>
+
+</body>
+</html>
